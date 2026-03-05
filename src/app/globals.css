@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
+  --color-brand-primary: #00CF34;
+  --color-brand-dark: #0F2A10;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+
+  --font-sans: var(--font-dm-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #fdfdfd;
+  --foreground: #111111;
+
+  --card: #ffffff;
+  --card-foreground: #111111;
+
+  --muted: #f4f4f5;
+  --muted-foreground: #666666;
+
+  --border: #e4e4e7;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #f4f4f5;
+
+  --card: #111111;
+  --card-foreground: #f4f4f5;
+
+  --muted: #1f1f22;
+  --muted-foreground: #a1a1aa;
+
+  --border: #27272a;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base Typography Sizes Matching High-End Reference */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: -0.02em;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Refined dotted background grid - high opacity */
+.tech-grid {
+  background-size: 30px 30px;
+  background-image: radial-gradient(color-mix(in srgb, var(--border) 90%, transparent) 1.5px, transparent 1.5px);
+}
+
+/* Faded versions for subtle backgrounds inside cards or sections */
+.tech-grid-faded {
+  background-size: 30px 30px;
+  background-image: radial-gradient(color-mix(in srgb, var(--border) 60%, transparent) 1.5px, transparent 1.5px);
+}
+
+/* Custom Cursors */
+:root {
+  --cursor-default: url("data:image/svg+xml;utf8,<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2300CF34' stroke-width='1.5' xmlns='http://www.w3.org/2000/svg'><line x1='12' y1='2' x2='12' y2='22'/><line x1='2' y1='12' x2='22' y2='12'/></svg>") 12 12, crosshair;
+  --cursor-pointer: url("data:image/svg+xml;utf8,<svg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='16' cy='16' r='10' stroke='%2300CF34' stroke-width='1.5'/><line x1='16' y1='2' x2='16' y2='8' stroke='%2300CF34' stroke-width='1.5'/><line x1='16' y1='24' x2='16' y2='30' stroke='%2300CF34' stroke-width='1.5'/><line x1='2' y1='16' x2='8' y2='16' stroke='%2300CF34' stroke-width='1.5'/><line x1='24' y1='16' x2='30' y2='16' stroke='%2300CF34' stroke-width='1.5'/><circle cx='16' cy='16' r='2' fill='%2300CF34'/></svg>") 16 16, pointer;
+}
+
+body {
+  cursor: var(--cursor-default);
+}
+
+a,
+button,
+[role="button"],
+input,
+select,
+textarea {
+  cursor: var(--cursor-pointer) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+  border-left: 1px solid var(--border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00CF34;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, #00CF34 80%, black);
 }
